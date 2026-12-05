@@ -28,7 +28,8 @@ vm.runInContext('s=state',context);
 assert(!vm.runInContext('home()',context).includes('class="currency-note"'),'MoMo must not appear as physical cash');
 const cash=vm.runInContext('cashVisual(138887)',context);
 assert.equal((cash.match(/class="currency-note"/g)||[]).length,4);
-assert(cash.includes('6 × GH₵200')&&cash.includes('87p in change'),'Exact illustrative breakdown');\nassert(vm.runInContext('cashVisual(150)',context).includes('1 × 50p note'),'50 pesewa note is included in the cash breakdown');
+assert(cash.includes('6 × GH₵200')&&cash.includes('87p in change'),'Exact illustrative breakdown');
+assert(vm.runInContext('cashVisual(150)',context).includes('1 × 50p note'),'50 pesewa note is included in the cash breakdown');
 for(const value of [0,-100,50])assert(!vm.runInContext(`cashVisual(${value})`,context).includes('<img'));
 assert(vm.runInContext('cashVisual(50)',context).includes('50p'));
 assert.equal((vm.runInContext('cashVisual(1000000000)',context).match(/class="currency-note"/g)||[]).length,2);
@@ -39,4 +40,5 @@ for(const value of [50,100,200,500,1000,2000,5000,10000,20000]){
 }
 vm.runInContext('s.settings.hide=true',context);
 assert.equal(vm.runInContext('cashVisual(30000)',context),'');
-assert(html.includes('currency/50%20pesewas.webp'),'50 pesewa wallpaper image is present');\nconsole.log('All six screens render with empty and funded wallets; local assets and offline cache verified.');
+assert(html.includes('currency/50%20pesewas.webp'),'50 pesewa wallpaper image is present');
+console.log('All six screens render with empty and funded wallets; local assets and offline cache verified.');
