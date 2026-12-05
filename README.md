@@ -31,6 +31,7 @@ Built with HTML, CSS, and JavaScript, the app runs on a static web server with *
 | Area | What you can do |
 | --- | --- |
 | **Wallet** | Track Cash and Mobile Money balances, record income and expenses, transfer between wallets, and reconcile existing funds. |
+| **Cash visualization** | See your Cash balance illustrated with the supplied GH₵1–GH₵200 note images, with currency artwork in received/spent animations. Images are available offline and hidden by the balance privacy setting. |
 | **Quick expenses** | Tap a preset to record a purchase immediately, or enter a custom amount. The selected Cash or MoMo wallet is remembered, with Undo available after recording. |
 | **Automatic dates** | New transactions use your phone's local date, with automatic refresh at the day change and when you return to the app. |
 | **Optional planner** | Open directly on today to plan campus days, transport, meals, water, snacks, dinner, and additional expenses. Other dates are available under an optional calendar. |
@@ -95,6 +96,8 @@ The default expected allowance is **GH₵300 per week**. This is a planning refe
 
 To record a different actual price or quantity, use **Add expense** or edit the transaction. Edit an existing planned purchase to retain its preset link for forecast calculations.
 
+The cash illustration shows a possible denomination mix for the **Cash wallet only**; it does not include MoMo or track the exact notes you carry. Pesewa change is shown as text. The numeric balance remains the source of truth, and reduced-motion preferences disable transaction animations.
+
 ## Installation & deployment
 
 CediWeek can be served by any static host that supports HTTPS. Publish the project files with `index.html` at the site root and preserve the relative paths to scripts, styles, fonts, and icons. No build command is required.
@@ -133,10 +136,12 @@ The interface uses a Classflow-inspired sky-to-mint palette, translucent white c
 | [`sw.js`](sw.js) | App shell caching, cache cleanup, and offline navigation fallback. |
 | [`manifest.webmanifest`](manifest.webmanifest) | PWA identity, launch settings, colors, and installation icons. |
 | [`fonts/`](fonts/) · [`icons/`](icons/) · [`tabler-icons.js`](tabler-icons.js) | Locally served visual assets and icon paths. |
+| [`currency/`](currency/) | Eight supplied WebP currency images, used for cash illustrations and transaction animations and included in the offline cache. |
 | [`test-engine.js`](test-engine.js) | Financial calculation checks. |
 | [`verify-ui.cjs`](verify-ui.cjs) | Screen rendering and local asset checks. |
 | [`preview-palette.cjs`](preview-palette.cjs) | Responsive browser checks and screenshot generation. |
 | [`test-purchases.cjs`](test-purchases.cjs) | Purchase workflows, automatic dates, wallet persistence, Undo, and day-change regression checks. |
+| [`test-currency.cjs`](test-currency.cjs) | Cash-only imagery, animation behavior, privacy, reduced motion, responsive layouts, and offline image loading. |
 | [`fetch-ui-assets.cjs`](fetch-ui-assets.cjs) | Font and icon asset download utility. |
 
 ## Development & verification
@@ -164,13 +169,16 @@ The financial checks cover currency precision, week boundaries, transfers and fe
 npm install --no-save --package-lock=false playwright-core
 node preview-palette.cjs
 node test-purchases.cjs
+node test-currency.cjs
 ```
 
 If Playwright is installed elsewhere, set `PLAYWRIGHT_MODULE` to its module path before running the script. It is a development tool and is not required to use or deploy CediWeek.
 
 The purchase checks cover one-tap presets, custom amounts, insufficient recorded balances, Undo, remembered wallets, local time zones, midnight and week rollover, unfinished purchase drafts, historical edits, and resuming after a device clock change.
 
-The core and browser checks passed for the current interface, and Home and purchase-picker screenshots were visually inspected. Physical device installation and offline reopening remain manual checks.
+Currency checks also verify that MoMo does not appear as physical cash, hiding balances removes active money overlays, reduced motion suppresses animations, and all eight images remain available after an offline reload.
+
+The core and browser checks passed for the current interface, and Home, purchase-picker, and currency-view screenshots were visually inspected. Physical device installation and offline reopening remain manual checks.
 
 ### Manual acceptance checks
 
