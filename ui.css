@@ -137,4 +137,15 @@ dialog::backdrop{background:rgba(20,30,50,.28)}
 @keyframes currency-in{0%{opacity:0;transform:translateY(-90px) scale(.9)}25%,65%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(40px) scale(.94)}}
 @keyframes currency-out{0%{opacity:0;transform:translateY(25px) scale(.94)}20%,60%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(.9)}}
 @media(max-width:359px){.cash-note-stack .currency-note{width:150px;height:70px}.money-effect,.money-effect.in{gap:8px;padding:14px}.money-note-trail{width:112px}.money-note-trail .currency-note{width:88px;height:42px}.money-effect-label strong{font-size:21px}}
-@media(max-width:699px){.currency-wallpaper img{width:clamp(105px,34vw,155px);opacity:.12}.currency-wallpaper img:nth-child(1){top:10%;left:-6%}.currency-wallpaper img:nth-child(2){top:24%;right:-8%}.currency-wallpaper img:nth-child(3){top:39%;left:-9%}.currency-wallpaper img:nth-child(4){top:52%;right:-8%}.currency-wallpaper img:nth-child(5){top:65%;left:-7%}.currency-wallpaper img:nth-child(6){top:79%;right:-9%}.currency-wallpaper img:nth-child(7){top:90%;left:17%}.currency-wallpaper img:nth-child(8){top:97%;right:12%}}
+@media(max-width:699px){
+ .currency-wallpaper{position:absolute;inset:0 0 auto;height:max(100dvh,100%);overflow:hidden}
+ .currency-wallpaper img{width:clamp(120px,42vw,175px);opacity:.27;filter:saturate(.86)}
+ .currency-wallpaper img:nth-child(1){top:7%;left:1%}
+ .currency-wallpaper img:nth-child(2){top:19%;right:1%}
+ .currency-wallpaper img:nth-child(3){top:32%;left:1%}
+ .currency-wallpaper img:nth-child(4){top:45%;right:1%}
+ .currency-wallpaper img:nth-child(5){top:58%;left:1%}
+ .currency-wallpaper img:nth-child(6){top:71%;right:1%}
+ .currency-wallpaper img:nth-child(7){top:83%;left:1%}
+ .currency-wallpaper img:nth-child(8){top:94%;right:1%}
+}
