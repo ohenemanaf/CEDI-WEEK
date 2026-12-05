@@ -92,3 +92,15 @@ dialog::backdrop{background:rgba(20,30,50,.28)}
 .money-effect,.money-effect.in{background:var(--card);color:var(--ink)}
 @media(min-width:1050px){nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}.nav-item.active .nav-icon{background:transparent}}
 @media(max-width:1049px){.nav-item.active{background:transparent}}
+
+/* Purchase entry keeps the current date automatic and secondary fields tucked away. */
+.auto-date{margin-bottom:14px}
+.purchase-wallet{margin:18px 0 14px}
+.purchase-presets .quick{min-height:112px}
+.custom-purchase{margin:0 0 16px}
+.expense-details,.plan-calendar{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.expense-details summary,.plan-calendar summary{cursor:pointer;color:var(--accent);font-size:12px;min-height:32px}
+.plan-calendar[open]>summary{margin-bottom:14px}
+#toast.show{pointer-events:auto}
+.toast-undo{color:inherit;border:1px solid currentColor;border-radius:7px;background:transparent;min-height:36px;padding:5px 12px;margin-left:12px;font-size:12px;font-weight:500}
+.toast-undo:focus-visible{outline-color:currentColor}
