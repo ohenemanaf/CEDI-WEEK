@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#dce6ff" />
+    <meta name="description" content="Your personal weekly money companion." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link
+      rel="preload"
+      href="fonts/manrope-variable.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <title>CediWeek — Your money, your week</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <span class="logo" aria-hidden="true">c<span>.</span></span>
+          <div>
+            <b>cediweek<span>.</span></b
+            ><small>A LITTLE EVERY DAY</small>
+          </div>
+        </div>
+        <button
+          class="icon-button"
+          id="privacy"
+          aria-label="Hide or show balances"
+          title="Hide or show balances"
+        ></button
+        ><button
+          class="icon-button"
+          id="settings"
+          aria-label="Settings"
+        ></button>
+      </header>
+      <main id="main" tabindex="-1" aria-live="off">
+        <div class="loading">Opening your wallet…</div>
+      </main>
+      <nav id="nav" aria-label="Main navigation"></nav>
+    </div>
+    <dialog id="modal"><div id="modal-body"></div></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="effects" aria-hidden="true"></div>
+    <input
+      type="file"
+      id="restore-file"
+      accept="application/json,.json"
+      hidden
+    />
+    <script src="engine.js"></script>
+    <script src="tabler-icons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
