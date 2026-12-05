@@ -17,7 +17,7 @@ for(const populated of [false,true]){
  }
 }
 const html=fs.readFileSync('index.html','utf8');
-for(const [,asset] of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert(fs.existsSync(asset),asset+' missing');
+for(const [,asset] of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert(fs.existsSync(decodeURIComponent(asset)),asset+' missing');
 const shell=fs.readFileSync('sw.js','utf8').match(/const SHELL=(\[[^;]+\])/)[1];
 for(const asset of vm.runInNewContext(shell))assert(fs.existsSync(asset),asset+' not cached');
 assert(html.includes('href="ui.css"'),'New stylesheet linked');
