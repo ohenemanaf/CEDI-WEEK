@@ -22,4 +22,21 @@ const shell=fs.readFileSync('sw.js','utf8').match(/const SHELL=(\[[^;]+\])/)[1];
 for(const asset of vm.runInNewContext(shell))assert(fs.existsSync(asset),asset+' not cached');
 assert(html.includes('href="ui.css"'),'New stylesheet linked');
 assert(html.indexOf('tabler-icons.js')<html.indexOf('src="app.js"'),'Icons loaded first');
+// Currency artwork represents only Cash, remains bounded, and respects privacy.
+context.state=E.initial();context.state.transactions=[{id:'momo-only',type:'income',amount:30000,wallet:'momo',date:E.dateKey(),created:1,name:'Mobile funds'}];
+vm.runInContext('s=state',context);
+assert(!vm.runInContext('home()',context).includes('class="currency-note"'),'MoMo must not appear as physical cash');
+const cash=vm.runInContext('cashVisual(138887)',context);
+assert.equal((cash.match(/class="currency-note"/g)||[]).length,4);
+assert(cash.includes('6 × GH₵200')&&cash.includes('87p in change'),'Exact illustrative breakdown');
+for(const value of [0,-100,50])assert(!vm.runInContext(`cashVisual(${value})`,context).includes('<img'));
+assert(vm.runInContext('cashVisual(50)',context).includes('50p'));
+assert.equal((vm.runInContext('cashVisual(1000000000)',context).match(/class="currency-note"/g)||[]).length,2);
+for(const value of [100,200,500,1000,2000,5000,10000,20000]){
+ const src=vm.runInContext(`currencySource(${value})`,context);
+ assert(fs.existsSync(decodeURIComponent(src)),src+' missing');
+ assert(vm.runInNewContext(shell).includes('./'+decodeURIComponent(src)),src+' not available offline');
+}
+vm.runInContext('s.settings.hide=true',context);
+assert.equal(vm.runInContext('cashVisual(30000)',context),'');
 console.log('All six screens render with empty and funded wallets; local assets and offline cache verified.');
