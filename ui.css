@@ -120,6 +120,7 @@ dialog::backdrop{background:rgba(20,30,50,.28)}
 .currency-wallpaper img:nth-child(6){top:88%;right:16%;transform:rotate(-12deg)}
 .currency-wallpaper img:nth-child(7){top:33%;left:47%;transform:rotate(-6deg)}
 .currency-wallpaper img:nth-child(8){top:80%;left:50%;transform:rotate(9deg)}
+.currency-wallpaper img:nth-child(9){top:50%;left:73%;transform:rotate(-8deg)}
 #app{position:relative;z-index:1}
 .currency-note{position:absolute;width:166px;height:78px;object-fit:contain;border-radius:5px;transform:translate(var(--note-x),var(--note-y)) rotate(var(--note-angle));filter:drop-shadow(0 5px 6px rgba(20,30,50,.15));pointer-events:none;user-select:none}
 .cash-note-caption{font-size:10px;line-height:1.7;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -148,4 +149,5 @@ dialog::backdrop{background:rgba(20,30,50,.28)}
  .currency-wallpaper img:nth-child(6){top:71%;right:1%}
  .currency-wallpaper img:nth-child(7){top:83%;left:1%}
  .currency-wallpaper img:nth-child(8){top:94%;right:1%}
+ .currency-wallpaper img:nth-child(9){top:89%;left:48%}
 }

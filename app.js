@@ -21,16 +21,16 @@ function navTo(v){view=v;if(v==='plan'){selected=today();planWeek=E.monday(selec
 function render(){updateDateContext();theme();if(s.settings.hide)$('#effects').replaceChildren();document.body.dataset.view=view;$('#privacy').innerHTML=ic(s.settings.hide?'hidden':'eye');$('#settings').innerHTML=ic('settings');$('#nav').innerHTML=[['home','Home','home'],['activity','Activity','activity'],['plan','Planner','plan'],['insights','Insights','chart'],['manage','Manage','wallet']].map(([v,n,i])=>`<button class="nav-item ${view===v?'active':''}" data-action="nav" data-v="${v}" ${view===v?'aria-current="page"':''}><span class="nav-icon">${ic(i)}</span>${n}</button>`).join('');$('#main').innerHTML=({home,activity,plan,insights,manage,settings:settingsPage}[view]||home)();}
 const heading=(t,action='',text='')=>`<div class="heading"><h2>${t}</h2>${action?`<button class="link" data-action="${action}">${text}</button>`:''}</div>`;
 const intro=(title,desc)=>`<div class="page-intro"><div class="eyebrow">YOUR MONEY, YOUR WEEK</div><h1>${title}</h1><p class="muted">${desc}</p></div>`;
-const currencyValues=[20000,10000,5000,2000,1000,500,200,100];
-const currencySource=value=>`currency/${value/100}%20cedis.webp`;
+const currencyValues=[20000,10000,5000,2000,1000,500,200,100,50];
+const currencySource=value=>value===50?'currency/50%20pesewas.webp':`currency/${value/100}%20cedis.webp`;
 function currencyFan(value,limit=4){return E.denoms(value).filter(d=>currencyValues.includes(d.value)).flatMap(d=>Array.from({length:Math.min(2,d.count)},()=>d.value)).slice(0,limit)}
 function currencyImages(values){return values.map((value,i)=>`<img class="currency-note" src="${currencySource(value)}" alt="" draggable="false" decoding="async" style="--note-x:${(i-(values.length-1)/2)*26}px;--note-y:${i*3}px;--note-angle:${(i-(values.length-1)/2)*5}deg">`).join('')}
 function cashVisual(value){
  if(s.settings.hide)return '';
  if(value<=0)return `<div class="cash-visual cash-visual-empty">${ic('cash')}<span>${value<0?'Reconcile Cash to see your notes here.':'Your cash notes will appear here.'}</span></div>`;
- const notes=E.denoms(value).filter(d=>currencyValues.includes(d.value)),change=value%100;
+ const notes=E.denoms(value).filter(d=>currencyValues.includes(d.value)),change=value-notes.reduce((total,d)=>total+d.value*d.count,0);
  if(!notes.length)return `<div class="cash-visual cash-visual-empty">${ic('cash')}<span>${change}p in cash change</span></div>`;
- const parts=notes.map(d=>`${d.count} × GH₵${d.value/100}`);if(change)parts.push(change+'p in change');
+ const parts=notes.map(d=>d.value<100?`${d.count} × ${d.value}p note`:`${d.count} × GH₵${d.value/100}`);if(change)parts.push(change+'p in change');
  return `<section class="cash-visual" aria-label="Illustrative cash breakdown"><div class="row space"><span class="eyebrow">Cash in hand</span><span class="muted">Illustrative mix</span></div><div class="cash-note-stack" aria-hidden="true">${currencyImages(currencyFan(value))}</div><p class="cash-note-caption">${parts.join(' · ')}</p></section>`;
 }
 function transRows(ts){return ts.length?ts.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).map(t=>{let incoming=['income','opening','adjustment'].includes(t.type),v=t.type==='transfer'?t.amount:t.amount;return `<button class="transaction" data-action="detail" data-id="${esc(t.id)}">${sym(t.type==='transfer'?'transfer':incoming?'cash':t.icon||'other')}<span class="grow"><strong>${esc(t.name)}</strong><small>${shortDate(t.date)} · ${wname(t.wallet)}${t.type==='transfer'?' → '+wname(t.to):' · '+esc(t.category||t.source||'Balance')}</small></span><span class="amt ${incoming&&v>=0?'positive':''}">${s.settings.hide?'••••':(t.type==='transfer'?'↔ ':incoming&&v>=0?'+':'−')+money(Math.abs(v))}</span>${ic('arrow')}</button>`}).join(''):'<div class="empty">'+ic('activity')+'No transactions recorded yet.</div>'}
