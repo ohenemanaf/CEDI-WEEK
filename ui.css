@@ -104,3 +104,25 @@ dialog::backdrop{background:rgba(20,30,50,.28)}
 #toast.show{pointer-events:auto}
 .toast-undo{color:inherit;border:1px solid currentColor;border-radius:7px;background:transparent;min-height:36px;padding:5px 12px;margin-left:12px;font-size:12px;font-weight:500}
 .toast-undo:focus-visible{outline-color:currentColor}
+
+/* Supplied currency artwork visualizes Cash without including the MoMo balance. */
+.cash-visual{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);min-width:0}
+.cash-visual .eyebrow{font-size:9px}
+.cash-visual .muted{font-size:10px}
+.cash-note-stack{position:relative;display:grid;place-items:center;height:106px;max-width:320px;margin:6px auto 0;isolation:isolate}
+.currency-note{position:absolute;width:166px;height:78px;object-fit:contain;border-radius:5px;transform:translate(var(--note-x),var(--note-y)) rotate(var(--note-angle));filter:drop-shadow(0 5px 6px rgba(20,30,50,.15));pointer-events:none;user-select:none}
+.cash-note-caption{font-size:10px;line-height:1.7;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cash-visual-empty{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;line-height:1.6;padding-top:14px;margin-top:18px}
+.cash-visual-empty svg{width:18px;height:18px;color:var(--accent)}
+.money-effect,.money-effect.in{display:flex;align-items:center;gap:14px;padding:18px 22px;max-width:calc(100vw - 32px);border-radius:16px;background:var(--card);color:var(--ink);animation:currency-out 1.5s cubic-bezier(.2,.7,.3,1) both}
+.money-effect.in{animation-name:currency-in}
+.money-note-trail{position:relative;display:grid;place-items:center;width:136px;height:70px;flex-shrink:0}
+.money-note-trail:empty{display:none}
+.money-note-trail .currency-note{width:104px;height:49px;border-radius:3px}
+.money-effect-label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.money-effect-label small{font-size:11px;color:var(--muted)}
+.money-effect-label strong{font-size:24px;font-weight:500;letter-spacing:-.8px;overflow-wrap:anywhere}
+.money-effect.in .money-effect-label strong{color:var(--success)}
+@keyframes currency-in{0%{opacity:0;transform:translateY(-90px) scale(.9)}25%,65%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(40px) scale(.94)}}
+@keyframes currency-out{0%{opacity:0;transform:translateY(25px) scale(.94)}20%,60%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(.9)}}
+@media(max-width:359px){.cash-note-stack .currency-note{width:150px;height:70px}.money-effect,.money-effect.in{gap:8px;padding:14px}.money-note-trail{width:112px}.money-note-trail .currency-note{width:88px;height:42px}.money-effect-label strong{font-size:21px}}
