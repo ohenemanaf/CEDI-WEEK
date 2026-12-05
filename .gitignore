@@ -1,0 +1,17 @@
+# Local dependencies and generated browser previews
+node_modules/
+screenshots/
+playwright-report/
+test-results/
+*.log
+
+# Local configuration and exported personal financial records
+.env
+.env.*
+!.env.example
+cediweek-backup-*.json
+cediweek-transactions-*.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
