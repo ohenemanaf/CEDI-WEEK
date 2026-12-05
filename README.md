@@ -31,8 +31,9 @@ Built with HTML, CSS, and JavaScript, the app runs on a static web server with *
 | Area | What you can do |
 | --- | --- |
 | **Wallet** | Track Cash and Mobile Money balances, record income and expenses, transfer between wallets, and reconcile existing funds. |
-| **Quick expenses** | Log routine purchases from the selected wallet using editable price presets. |
-| **Weekly planner** | Plan campus days, transport, meals, water, snacks, dinner, and additional expenses. |
+| **Quick expenses** | Tap a preset to record a purchase immediately, or enter a custom amount. The selected Cash or MoMo wallet is remembered, with Undo available after recording. |
+| **Automatic dates** | New transactions use your phone's local date, with automatic refresh at the day change and when you return to the app. |
+| **Optional planner** | Open directly on today to plan campus days, transport, meals, water, snacks, dinner, and additional expenses. Other dates are available under an optional calendar. |
 | **Forecasts** | Estimate remaining essentials, available funds, and potential top-up needs. |
 | **Activity & insights** | Review transactions, edit records, explore weekly to yearly spending, and set a visual savings target. |
 | **Data management** | Export JSON backups, restore records, and download transaction history as CSV. |
@@ -71,9 +72,9 @@ On Windows, you can also double-click [`START-CEDIWEEK.bat`](START-CEDIWEEK.bat)
 ### Set up your wallet
 
 1. **Record your funds.** Balances start at zero. Add money received from an income source, or select a wallet balance on Home to reconcile money you already have.
-2. **Choose a payment wallet.** Select Cash or MoMo before logging a quick expense.
+2. **Record a purchase.** Select Cash or MoMo once, then tap a quick expense. Alternatively, choose **Add expense** to pick an item or enter a custom amount. Dates are automatic; use **Undo** to reverse a mistaken tap.
 3. **Personalize your presets.** Update routine prices and income sources under Manage.
-4. **Plan your week.** Mark campus days and expected purchases in the Planner.
+4. **Plan ahead if useful.** The Planner opens on your phone's current day. Planning is optional and is never required to record a purchase.
 5. **Save a backup.** Export your records from Settings after adding important transactions.
 
 The default expected allowance is **GH₵300 per week**. This is a planning reference; it does not add money to your wallet.
@@ -83,6 +84,7 @@ The default expected allowance is **GH₵300 per week**. This is a planning refe
 | Rule | Behavior |
 | --- | --- |
 | **Currency precision** | Calculations use integer pesewas, with amounts displayed in Ghanaian cedis. |
+| **Transaction dates** | New income, expenses, and transfers use the device's local date at submission. Existing transactions retain their recorded date when edited, with a date field available for historical corrections. |
 | **Week boundaries** | Weeks run from Monday to Sunday. Existing balances carry forward. |
 | **Transfers** | Moving money between wallets preserves the total balance. Only the recorded transfer fee counts as spending. |
 | **Reconciliation** | Balance corrections are recorded separately from expenses and allowances. Negative balances remain visible so missing records can be corrected. |
@@ -134,6 +136,7 @@ The interface uses a Classflow-inspired sky-to-mint palette, translucent white c
 | [`test-engine.js`](test-engine.js) | Financial calculation checks. |
 | [`verify-ui.cjs`](verify-ui.cjs) | Screen rendering and local asset checks. |
 | [`preview-palette.cjs`](preview-palette.cjs) | Responsive browser checks and screenshot generation. |
+| [`test-purchases.cjs`](test-purchases.cjs) | Purchase workflows, automatic dates, wallet persistence, Undo, and day-change regression checks. |
 | [`fetch-ui-assets.cjs`](fetch-ui-assets.cjs) | Font and icon asset download utility. |
 
 ## Development & verification
@@ -160,11 +163,14 @@ The financial checks cover currency precision, week boundaries, transfers and fe
 ```sh
 npm install --no-save --package-lock=false playwright-core
 node preview-palette.cjs
+node test-purchases.cjs
 ```
 
 If Playwright is installed elsewhere, set `PLAYWRIGHT_MODULE` to its module path before running the script. It is a development tool and is not required to use or deploy CediWeek.
 
-The core and browser checks passed for the current interface, and Home screenshots were visually inspected. Physical device installation and offline reopening remain manual checks.
+The purchase checks cover one-tap presets, custom amounts, insufficient recorded balances, Undo, remembered wallets, local time zones, midnight and week rollover, unfinished purchase drafts, historical edits, and resuming after a device clock change.
+
+The core and browser checks passed for the current interface, and Home and purchase-picker screenshots were visually inspected. Physical device installation and offline reopening remain manual checks.
 
 ### Manual acceptance checks
 
